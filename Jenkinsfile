@@ -2,23 +2,20 @@ pipeline {
     agent any
 
     tools {
-        // These tools should be configured in Manage Jenkins -> Global Tool Configuration
         nodejs "node" 
-        // Note: Maven is handled by the wrapper (mvnw.cmd), but you may need JDK configured
     }
 
     environment {
-        // Define your Docker Registry credentials ID and image names if needed
-        DOCKER_REGISTRY = "docker.io"
-        DOCKER_CREDENTIALS_ID = "docker-hub-credentials"
-        BACKEND_IMAGE = "rathan005/employee-backend"
-        FRONTEND_IMAGE = "rathan005/employee-frontend"
+        // Change this if your Registry Name is different
+        AZURE_REGISTRY = "employeesystemreg.azurecr.io" 
+        ACR_CREDENTIALS_ID = "azure-registry-credentials"
+        BACKEND_IMAGE = "${AZURE_REGISTRY}/employee-backend"
+        FRONTEND_IMAGE = "${AZURE_REGISTRY}/employee-frontend"
     }
 
     stages {
         stage('Checkout') {
             steps {
-                // This checks out the code from the SCM configured in the Jenkins job
                 checkout scm
             }
         }
@@ -27,13 +24,8 @@ pipeline {
             steps {
                 dir('Backend/employee-record-system') {
                     script {
-                        echo "Building Backend..."
-                        if (isUnix()) {
-                            sh 'chmod +x mvnw'
-                            sh './mvnw clean package -DskipTests'
-                        } else {
-                            bat 'mvnw.cmd clean package -DskipTests'
-                        }
+                        echo "Building Backend JAR..."
+                        bat 'mvnw.cmd clean package -DskipTests'
                     }
                 }
             }
@@ -43,56 +35,45 @@ pipeline {
             steps {
                 dir('Frontend') {
                     script {
-                        echo "Building Frontend..."
-                        if (isUnix()) {
-                            sh 'npm install'
-                            sh 'npm run build'
-                        } else {
-                            bat 'npm install'
-                            bat 'npm run build'
-                        }
+                        echo "Building Frontend Assets..."
+                        bat 'npm install'
+                        bat 'npm run build'
                     }
                 }
             }
         }
 
-        stage('Docker Build') {
+        stage('Docker Build & Push') {
             steps {
                 script {
-                    echo "Rebuilding Docker images..."
-                    if (isUnix()) {
-                        sh 'docker-compose build'
-                    } else {
-                        bat 'docker-compose build'
+                    echo "Building and Pushing Docker Images to Azure..."
+                    withCredentials([usernamePassword(credentialsId: "${ACR_CREDENTIALS_ID}", passwordVariable: 'ACR_PASSWORD', usernameVariable: 'ACR_USERNAME')]) {
+                        // Login to Azure Registry
+                        bat "docker login ${AZURE_REGISTRY} -u ${ACR_USERNAME} -p ${ACR_PASSWORD}"
+                        
+                        // Build and Tag Backend
+                        bat "docker build -t ${BACKEND_IMAGE}:latest ./Backend/employee-record-system"
+                        bat "docker push ${BACKEND_IMAGE}:latest"
+
+                        // Build and Tag Frontend
+                        bat "docker build -t ${FRONTEND_IMAGE}:latest ./Frontend"
+                        bat "docker push ${FRONTEND_IMAGE}:latest"
                     }
                 }
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy Trigger') {
             steps {
-                script {
-                    echo "Deploying application..."
-                    if (isUnix()) {
-                        sh 'docker-compose down'
-                        sh 'docker-compose up -d'
-                    } else {
-                        bat 'docker-compose down'
-                        bat 'docker-compose up -d'
-                    }
-                }
-                echo "Application deployed successfully using Docker Compose!"
+                echo "Azure Web App will automatically pull the new image if CD is enabled."
+                echo "Alternatively, you can manually restart the Web App in the Azure Portal."
             }
         }
     }
 
     post {
-        always {
-            echo "Cleaning up workspace..."
-            cleanWs()
-        }
         success {
-            echo "CI/CD Pipeline finished successfully!"
+            echo "CI/CD Pipeline finished successfully! Images are now in Azure ACR."
         }
         failure {
             echo "CI/CD Pipeline failed. Check the logs for details."
