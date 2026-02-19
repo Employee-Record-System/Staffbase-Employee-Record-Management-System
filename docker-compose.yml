@@ -1,0 +1,65 @@
+services:
+  backend:
+    build:
+      context: ./Backend/employee-record-system
+      dockerfile: Dockerfile
+    container_name: employee-system-backend
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./uploads:/uploads
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/employeedb
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo:27017/employeedocs
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    depends_on:
+      - postgres
+      - mongo
+    networks:
+      - app-network
+
+  postgres:
+    image: postgres:15
+    container_name: employee-system-postgres
+    environment:
+      POSTGRES_DB: employeedb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  mongo:
+    image: mongo:6
+    container_name: employee-system-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: employee-system-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  mongodata:

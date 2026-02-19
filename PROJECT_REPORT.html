@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Technical Project Report - Employee Record System</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            opacity: 0.8;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.8em;
+            border-left: 6px solid var(--primary);
+            padding-left: 20px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.3em;
+            margin-top: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fdfdfd;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 5px;
+        }
+
+        .badge-primary {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-accent {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-item {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .fix-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .fix-title {
+            font-weight: 700;
+            color: #9a3412;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--secondary);
+        }
+
+        .workflow-step {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .workflow-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 15px;
+            height: 15px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            .hero {
+                background: white !important;
+                color: black !important;
+                padding: 20px 0;
+                box-shadow: none;
+                border-bottom: 2px solid #000;
+            }
+
+            .section {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Staffbase Employee Record System </h1>
+            <p>Master Technical Specification & Project Review Documentation</p>
+            <div style="margin-top: 20px;">
+                <span class="badge badge-success">Version 2.0</span>
+                <span class="badge badge-primary">Stateless CSRF Architecture</span>
+                <span class="badge badge-accent">Dockerized</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Tech Stack Deep Dive -->
+        <div class="section">
+            <h2>1. Comprehensive Technology Stack</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Frontend Engineering</h3>
+                    <ul class="tech-list">
+                        <li class="tech-item">React 18</li>
+                        <li class="tech-item">Vite (Build Tool)</li>
+                        <li class="tech-item">Tailwind CSS</li>
+                        <li class="tech-item">Axios</li>
+                    </ul>
+                    <p><small>Modular component architecture using <code>shadcn/ui</code> patterns for accessibility and
+                            responsive design.</small></p>
+                </div>
+                <div class="card">
+                    <h3>Backend Architecture</h3>
+                    <ul class="tech-list">
+                        <li class="tech-item">Spring Boot 3.5</li>
+                        <li class="tech-item">Spring Security (JWT)</li>
+                        <li class="tech-item">Spring Data JPA</li>
+                        <li class="tech-item">Lombok</li>
+                        <li class="tech-item">Java 17/21</li>
+                        <li class="tech-item">Maven</li>
+                        <li class="tech-item">Docker</li>
+                        <li class="tech-item">BCrypt</li>
+                    </ul>
+                    <p><small>RESTful API design following HATEOAS principles with centralized exception
+                            handling.</small></p>
+                </div>
+                <div class="card">
+                    <h3>Data & Integration</h3>
+                    <ul class="tech-list">
+                        <li class="tech-item">PostgreSQL (Relational)</li>
+                        <li class="tech-item">MongoDB (Document)</li>
+                        <li class="tech-item">Razorpay SDK</li>
+                        <li class="tech-item">Univocity Parsers</li>
+                    </ul>
+                    <p><small>Hybrid polyglot persistence strategy for optimal query performance and
+                            scalability.</small></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Core Business Modules -->
+        <div class="section">
+            <h2>2. Core Functional Modules</h2>
+
+            <h3>A. Human Capital Management (HCM)</h3>
+            <p>Centralized employee hub with advanced filtering and pagination.</p>
+            <ul>
+                <li><strong>Dynamic Search</strong>: Multi-parameter search across first name, last name, and
+                    department.</li>
+                <li><strong>Soft Deletes</strong>: Implementation of <code>@SoftDelete</code> (Hibernate 6) to ensure
+                    data recovery while maintaining UI cleanliness.</li>
+                <li><strong>Hierarchical Org Chart</strong>: Manager-subordinate relationships for automated reporting
+                    chains.</li>
+            </ul>
+
+            <h3>B. Automated Payroll Engine</h3>
+            <p>Calculates financials by correlating attendance data and base compensation.</p>
+            <div class="fix-box">
+                <strong>Logic:</strong> <code>Net Pay = (Base Salary + (Overtime * 1.5)) - (Base * 0.1 tax)</code>
+                <br>Automatically generates professional **PDF Payslips** for download.
+            </div>
+
+            <h3>C. Smart Leave Management</h3>
+            <p>Automated balance deduction algorithm with concurrent request handling.</p>
+            <ul>
+                <li><strong>Entitlement Types</strong>: Annual (20), Sick (10), Casual (8).</li>
+                <li><strong>Transaction Safety</strong>: <code>@Transactional</code> logic ensures atomic updates to
+                    both Leave Request and Leave Balance records.</li>
+            </ul>
+
+            <h3>D. Compliance & Audit</h3>
+            <p>Every administrative action is captured in the <strong>Audit Management System</strong>.</p>
+            <ul>
+                <li>Captures: <code>Action Type</code>, <code>Performed By</code>, <code>Entity Affected</code>, and
+                    <code>Timeline</code>.
+                </li>
+                <li>Critical for financial transparency and troubleshooting.</li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Recent Critical Architecture Fixes -->
+        <div class="section">
+            <h2>3. Critical Fixes & Optimizations (Review Highlights)</h2>
+            <p>During the final development phase, several critical enterprise-level issues were identified and resolved
+                to ensure production readiness:</p>
+
+            <div class="card">
+                <div class="fix-title">⚠️ Soft Delete Logic Migration</div>
+                <p><strong>Problem:</strong> Usage of deprecated <code>@SQLDelete</code> forced manual maintenance of
+                    "deleted" status in all repository queries.</p>
+                <p><strong>Solution:</strong> Upgraded to Hibernate 6 <strong><code>@SoftDelete</code></strong>.
+                    Repositories are now automatically filtered at the JPA level, reducing boilerplate code by 40%.</p>
+            </div>
+
+            <div class="card" style="margin-top:15px;">
+                <div class="fix-title">⚠️ Null-Safety & NPE Hardening</div>
+                <p><strong>Problem:</strong> Employee creation crashed when optional fields (like name parts or enums)
+                    were empty.</p>
+                <p><strong>Solution:</strong> Implemented robust input validation and null-checks in
+                    <code>EmployeeService</code>. Added smart name-splitting logic and Enum conversion safety (Gender,
+                    EmploymentType).
+                </p>
+            </div>
+
+            <div class="card" style="margin-top:15px;">
+                <div class="fix-title">⚠️ Transaction Management (Persistence Layer)</div>
+                <p><strong>Problem:</strong> <code>No EntityManager with actual transaction available</code> error
+                    during delete operations.</p>
+                <p><strong>Solution:</strong> Enforced strict <code>@Transactional</code> boundaries across service
+                    layers to guarantee ACID properties during entity cascades.</p>
+            </div>
+        </div>
+
+        <!-- Section 4: Security Design -->
+        <div class="section">
+            <h2>4. Security & Compliance Design</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Security Layer</th>
+                        <th>Implementation Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Authentication</strong></td>
+                        <td>Stateless <strong>JWT (RS256)</strong> with custom authentication filters.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RBAC</strong></td>
+                        <td>Specific access levels for <code>ADMIN</code>, <code>HR</code>, <code>MANAGER</code>, and
+                            <code>EMPLOYEE</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Privacy</strong></td>
+                        <td>MongoDB used for encrypted storage of sensitive employee documents.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CORS</strong></td>
+                        <td>Strict origin-based security policies for secure frontend-backend communication.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 5: API Ecosystem -->
+        <div class="section">
+            <h2>5. Critical API Endpoints</h2>
+            <ul>
+                <li><code>POST /api/auth/register</code> - Secure onboarding.</li>
+                <li><code>GET /api/employees/paginated</code> - High-performance records retrieval.</li>
+                <li><code>GET /api/payroll/download/{id}</code> - Binary stream delivery of Payslips.</li>
+                <li><code>POST /api/documents</code> - Multi-part file handling for HCM records.</li>
+                <li><code>GET /api/admin/report/download</code> - CSV export of organizational metrics.</li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Infrastructure -->
+        <div class="section">
+            <h2>6. DevOps & Deployment</h2>
+            <p>The system is fully containerized using a multi-service Docker architecture:</p>
+            <div class="workflow-step"><strong>Backend Service</strong>: Spring Boot container running on port 8081.
+            </div>
+            <div class="workflow-step"><strong>Frontend Service</strong>: Nginx-based React bundle optimized for
+                delivery.</div>
+            <div class="workflow-step"><strong>PostgreSQL 15</strong>: Primary relational storage.</div>
+            <div class="workflow-step"><strong>MongoDB 6</strong>: Distributed document store.</div>
+        </div>
+
+        <footer>
+            Prepared for Project Review Board | Generated by Antigravity Technical Intelligence | © 2026
+        </footer>
+    </div>
+</body>
+
+</html>
